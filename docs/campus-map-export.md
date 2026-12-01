@@ -2,9 +2,9 @@
 
 [README](../README.md) · [データ仕様と収録範囲](data.md)
 
-The Isct Companion app draws the Ookayama and Suzukakedai campus maps (buildings, floors, rooms, entrances,
-elevators, restrooms, AEDs and lounges) from one file: `campus-map/v2/campus-map.json.gz`, format version 2.
-This page is its contract. Schema: [`schema/campus-map-v2.schema.json`](../schema/campus-map-v2.schema.json).
+The campus map is one gzip file per format version. Each file contains every supported campus,
+including the buildings, indoor geometry and room search directory. Format 3 adds Tamachi CIC.
+Schema: [campus-map-v3.schema.json](../schema/campus-map-v3.schema.json).
 Validator: `scripts/validate_campus_map.py`, run by `scripts/validate_datasets.py` in CI.
 
 ## Where the data comes from
@@ -25,7 +25,8 @@ workflow writes it, and the automated publication paths cannot reach `campus-map
 ```json
 "campusMap": {
   "1": { "source": "campus-map/v1/campus-map.json.gz", "hash": "<sha256 hex of the .gz bytes>", "ts": "<UTC RFC 3339>" },
-  "2": { "source": "campus-map/v2/campus-map.json.gz", "hash": "<sha256 hex of the .gz bytes>", "ts": "<UTC RFC 3339>" }
+  "2": { "source": "campus-map/v2/campus-map.json.gz", "hash": "<sha256 hex of the .gz bytes>", "ts": "<UTC RFC 3339>" },
+  "3": { "source": "campus-map/v3/campus-map.json.gz", "hash": "<sha256 hex of the .gz bytes>", "ts": "<UTC RFC 3339>" }
 }
 ```
 
@@ -42,6 +43,7 @@ and is never updated again. The app reads only its own version key and never rea
 | --- | --- | --- | --- |
 | 1 | `campus-map/v1/` | 2026-11-13 | First format. Frozen since 2026-11-15. |
 | 2 | `campus-map/v2/` | 2026-11-15 | `buildings[].streetLevelId` added: the floor the building is entered from. |
+| 3 | `campus-map/v3/` | 2026-12-01 | Campus directory and a known floor for rooms without geometry. |
 
 On 2026-11-15 two formats were published and withdrawn before any app release read them, the one exception to the
 rule above. The first version 2 marked the main entrance on the entrance (`entrances[].principal`); a version 3
@@ -57,7 +59,8 @@ decompressed JSON stays under 16 MB (16,000,000 bytes).
 
 ```json
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
+  "campuses": {"ookayama": {"name": {"ja": "大岡山", "en": "Ookayama"}, "bounds": [139.674, 35.596, 139.690, 35.613]}},
   "attribution": ["© OpenStreetMap contributors (ODbL)"],
   "buildings": [
     {
@@ -87,7 +90,7 @@ decompressed JSON stays under 16 MB (16,000,000 bytes).
     { "levelId": "uuid", "tone": "wall", "widthM": 0.15, "lines": [[[139.68, 35.60], "..."]] }
   ],
   "rooms": [
-    { "id": "uuid", "code": "W9-202", "buildingId": "uuid", "unitIds": ["uuid"] }
+    { "id": "uuid", "code": "W9-202", "buildingId": "uuid", "levelId": null, "unitIds": ["uuid"] }
   ],
   "aliases": { "W9-202": ["uuid"], "M112": ["uuid", "uuid"] }
 }
@@ -95,7 +98,8 @@ decompressed JSON stays under 16 MB (16,000,000 bytes).
 
 ### Field rules
 
-- `buildings`: every building with a footprint. `campus` is `ookayama` or `suzukakedai`. `name.ja` always,
+- `campuses`: stable campus keys with localized names and WGS84 bounds in west, south, east, north order. Consumers discover campuses from these keys. Adding a campus is a data update.
+- `buildings`: every building with a footprint. `campus` references a key in the directory. `name.ja` always,
   `name.en` when known. `codes` are the distinct building prefixes of its rooms' codes (the part before the
   last `-`), sorted; may be empty. `center` is where the app draws the building's name, inside its footprint.
   `footprint` and `outline` are GeoJSON MultiPolygon coordinates. `levels` are
@@ -117,7 +121,7 @@ decompressed JSON stays under 16 MB (16,000,000 bytes).
 - `linework`: the floor's line drawing. `tone` is `wall` for black strokes, `detail` for the gray `#a8a8a8`
   ones. `widthM` is the stroke width in metres (`0` is a hairline). `lines` is MultiLineString coordinates.
 - `rooms`: every current room whose building is in `buildings`. `unitIds` may be empty: the room is known to be
-  in that building but has no drawn shape yet.
+  in that building but has no drawn shape yet. For these rooms, a known mapped floor is given by `levelId`, otherwise null. For rooms with units, use the levels of those units and leave `levelId` null.
 - `aliases`: normalised spelling to room ids, sorted by key. A spelling that fits several rooms lists them all
   (`M112` is M-112 and the old name of MI1-105); the app must not pick one. Every room's own `code` is a key.
   Old room names stay aliases.

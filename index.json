@@ -199,6 +199,11 @@
       "source": "campus-map/v2/campus-map.json.gz",
       "hash": "8e14affee09aa29c7c1f79537c50ac23228921769b16b2b01827a49d0ee616e9",
       "ts": "2026-11-29T12:08:33Z"
+    },
+    "3": {
+      "source": "campus-map/v3/campus-map.json.gz",
+      "hash": "ba844cabd34250c3ba395aa5dbad0c3220c8527ae669593256d9d34715e9d6e7",
+      "ts": "2026-12-01T14:16:30Z"
     }
   }
 }
