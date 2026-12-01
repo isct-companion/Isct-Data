@@ -22,7 +22,7 @@ DIRECTORY = "campus-map"
 MAX_JSON_BYTES = 16_000_000  # "decompressed must stay under 16 MB", read as decimal so either reading of MB holds
 DIGITS = 7
 # Generous boxes around each campus (about 300 m beyond its buildings): a point outside is in the wrong place.
-CAMPUS_BOXES = {
+FROZEN_CAMPUS_BOXES = {
     "ookayama": (139.674, 35.596, 139.690, 35.613),
     "suzukakedai": (139.476, 35.508, 139.492, 35.521),
 }
@@ -77,6 +77,17 @@ def check_content(doc, errors):
         if ident in ids:
             errors.append(f"duplicate id {ident} ({kind})")
         ids.add(ident)
+
+    boxes = FROZEN_CAMPUS_BOXES
+    if doc["formatVersion"] >= 3:
+        boxes = {key: campus["bounds"] for key, campus in doc["campuses"].items()}
+        for key, (west, south, east, north) in boxes.items():
+            if west >= east or south >= north:
+                errors.append(f"campus {key}: invalid bounds")
+        unknown = {b["campus"] for b in doc["buildings"]} - boxes.keys()
+        if unknown:
+            errors.append(f"undeclared campuses: {sorted(unknown)}")
+            return
 
     buildings = {b["id"]: b for b in doc["buildings"]}
     level_campus, level_building = {}, {}
@@ -144,6 +155,9 @@ def check_content(doc, errors):
         if room["buildingId"] not in buildings:
             errors.append(f"room {room['id']}: buildingId does not resolve")
         prefixes.setdefault(room["buildingId"], set()).add(room["code"].rsplit("-", 1)[0])
+        if room.get("levelId") is not None:
+            if room["unitIds"] or level_building.get(room["levelId"]) != room["buildingId"]:
+                errors.append(f"room {room['id']}: levelId must identify its own floor when it has no units")
         for unit in room["unitIds"]:
             if unit not in units:
                 errors.append(f"room {room['id']}: unitId {unit} does not resolve")
@@ -174,7 +188,7 @@ def check_content(doc, errors):
                 break
         points.extend((where, campus, p) for p in positions(polygons))
     for where, campus, (lng, lat) in points:
-        west, south, east, north = CAMPUS_BOXES[campus]
+        west, south, east, north = boxes[campus]
         if not (west <= lng <= east and south <= lat <= north):
             errors.append(f"{where}: [{lng}, {lat}] is outside the {campus} box")
         elif round(lng, DIGITS) != lng or round(lat, DIGITS) != lat:
