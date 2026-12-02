@@ -27,6 +27,20 @@ jobs:
       - run: python scripts/exam_workflow.py --check
       - run: python -m unittest discover -s tests -v
 
+  # Isct-Data takes only data changes in a pull request: code, contracts, schemas, documents and CI
+  # come from isct-data-ops (README: 更新の受け付け). A required check in the main branch ruleset.
+  data-paths:
+    name: Data paths only
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python scripts/check_data_paths.py "origin/${{ github.base_ref }}"
+
   # The homepage's /data/ page is generated from this repository at build time.
   # Rebuild it as soon as validated data reaches main instead of waiting for
   # its daily rebuild. A push that fails validation triggers nothing; the next

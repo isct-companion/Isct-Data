@@ -119,5 +119,34 @@ class RepositoryContractTests(unittest.TestCase):
             })
 
 
+
+class PullRequestPathTests(unittest.TestCase):
+    def test_a_pull_request_may_change_data_but_not_code_or_the_list_itself(self):
+        with tempfile.TemporaryDirectory() as directory:
+            def git(*args):
+                return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=directory,
+                                      check=True, capture_output=True, text=True)
+
+            git("init", "--quiet", "-b", "main")
+            (Path(directory) / "ops").mkdir()
+            shutil.copyfile(ROOT / "ops/data-paths.txt", Path(directory) / "ops/data-paths.txt")
+            git("add", "."), git("commit", "--quiet", "-m", "base")
+            git("switch", "--quiet", "-c", "change")
+
+            def check(path):
+                target = Path(directory) / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text("changed\n")
+                git("add", "."), git("commit", "--quiet", "-m", path)
+                return subprocess.run([sys.executable, str(ROOT / "scripts/check_data_paths.py"), "main"],
+                                      cwd=directory, capture_output=True, text=True)
+
+            self.assertEqual(check("campus-map/v9/campus-map.json.gz").returncode, 0)
+            refused = check("scripts/validate_campus_map.py")
+            self.assertEqual(refused.returncode, 1)
+            self.assertIn("scripts/validate_campus_map.py", refused.stderr)
+            # Widening the list in the same pull request is itself a change outside the data.
+            self.assertEqual(check("ops/data-paths.txt").returncode, 1)
+
 if __name__ == "__main__":
     unittest.main()

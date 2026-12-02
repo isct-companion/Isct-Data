@@ -20,6 +20,15 @@
       "index": {"group": "admissionYears", "field": "departments", "multiple": false},
       "requiredFiles": ["departments/2025.json", "departments/2026.json"]
     },
+    "departments-v2": {
+      "glob": "departments-v2/**/*.json",
+      "pathPattern": "departments-v2/([0-9]{4})\\.json",
+      "schema": "schema/departments-v2.schema.json",
+      "versionField": "schemaVersion",
+      "pathValueField": "admissionYear",
+      "index": {"group": "admissionYears", "field": "departmentsV2", "multiple": false},
+      "requiredFiles": []
+    },
     "important-dates": {
       "glob": "important-dates/**/*.json",
       "pathPattern": "important-dates/([0-9]{4})\\.json",
@@ -74,6 +83,15 @@
       "pathValueField": "formatVersion",
       "index": {"group": "campusMap", "field": null, "multiple": false},
       "requiredFiles": ["campus-map/v1/campus-map.json.gz", "campus-map/v2/campus-map.json.gz", "campus-map/v3/campus-map.json.gz"]
+    },
+    "subjects": {
+      "glob": "subjects/**/*",
+      "pathPattern": "subjects/v([1-9][0-9]*)/subjects\\.json",
+      "schema": "schema/subjects-v{key}.schema.json",
+      "versionField": "formatVersion",
+      "pathValueField": "formatVersion",
+      "index": {"group": "subjects", "field": null, "multiple": false},
+      "requiredFiles": []
     },
     "courses": {
       "glob": "courses/**/*.json",

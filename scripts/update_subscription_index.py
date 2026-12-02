@@ -141,9 +141,11 @@ def updated_index(root, index, timestamp):
                 ]
 
     for entry in index["admissionYears"].values():
-        if not isinstance(entry, dict) or set(entry) != {"departments"}:
+        # departmentsV2 sits beside departments for apps that read the newer format.
+        if not isinstance(entry, dict) or not {"departments"} <= set(entry) <= {"departments", "departmentsV2"}:
             raise ValueError("invalid admission-year index entry")
-        entry["departments"] = update_reference(root, entry["departments"], timestamp)
+        for field in entry:
+            entry[field] = update_reference(root, entry[field], timestamp)
 
     for group, pattern in VERSIONED_INDEX.items():
         if group not in index:

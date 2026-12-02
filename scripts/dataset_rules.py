@@ -7,7 +7,10 @@ from urllib.parse import urlsplit
 DATASETS = {
     'academic-calendar': {'directories': ('academic-calendar',), 'index': ('academicYears', ('academicCalendar',)),
                           'hosts': ('www.titech.ac.jp', 'www8.cao.go.jp')},
-    'departments': {'directories': ('departments',), 'index': ('admissionYears', ('departments',)),
+    # Review writes departments-v2 (format 2); code writes departments (format 1) from it for apps that read only
+    # that (`data_workflow.departments_files`).
+    'departments': {'directories': ('departments', 'departments-v2'),
+                    'index': ('admissionYears', ('departments', 'departmentsV2')),
                     'hosts': ('www.titech.ac.jp',)},
     'important-dates': {'directories': ('important-dates',), 'index': ('academicYears', ('importantDates',)),
                         'hosts': ('www.titech.ac.jp',)},
@@ -15,17 +18,20 @@ DATASETS = {
               'hosts': ('www.titech.ac.jp',)},
 }
 # Datasets indexed by format version instead of by year: index group -> the source of one version. A later format is a
-# new key and directory, and the old one stays, frozen. They are published by pull request from their private source
-# repository, never by the automated workflows, so they are not in DATASETS and no publication path reaches them.
-VERSIONED_INDEX = {'campusMap': 'campus-map/v{version}/campus-map.json.gz'}
+# new key and directory, and the old one stays, frozen. None is in DATASETS, so no review publication reaches them: the
+# campus map is published by pull request from its private source repository, and the subject registry by the course
+# catalog job (`syllabus_courses.publication`), which derives it from published data without a model.
+VERSIONED_INDEX = {'campusMap': 'campus-map/v{version}/campus-map.json.gz',
+                   'subjects': 'subjects/v{version}/subjects.json'}
 
 
 def register_feeds(index, dataset, names):
     """Lists new yearly feed files in the index (non-exam datasets: one file per year); existing
     entries are kept, and their hashes are refreshed by update_subscription_index."""
     group, fields = DATASETS[dataset]['index']
+    field_of = dict(zip(DATASETS[dataset]['directories'], fields))
     for name in names:
-        index[group].setdefault(Path(name).stem, {}).setdefault(fields[0], name)
+        index[group].setdefault(Path(name).stem, {}).setdefault(field_of[Path(name).parent.name], name)
     return index
 
 
@@ -36,7 +42,8 @@ def state_path(dataset):
 def feed_path(name, dataset):
     if dataset == 'exams':
         return bool(re.fullmatch(r'(?:exam|exam-week-classes)/(?:undergraduate|graduate)/\d{4}-[1-4]q\.json', name))
-    return bool(re.fullmatch(re.escape(dataset) + r'/\d{4}\.json', name))
+    directories = '|'.join(map(re.escape, DATASETS[dataset]['directories']))
+    return bool(re.fullmatch(rf'(?:{directories})/\d{{4}}\.json', name))
 
 
 def allowed_path(root, name, dataset):

@@ -1,0 +1,18 @@
+# What Isct-Data owns: the published data the NAS writes (publish_data, syllabus_courses) and
+# its review baselines. isct-data-ops never holds these; the mirror keeps them as they are on
+# Isct-Data main. A line ending in / names a directory.
+academic-calendar/
+announcements/
+campus-map/
+class-schedules/
+courses/
+departments/
+departments-v2/
+exam/
+exam-week-classes/
+important-dates/
+index.json
+index.sha256
+review/
+source-manifest/
+subjects/

@@ -116,6 +116,35 @@ def check_courses_file(name, value):
     return issues
 
 
+def check_departments_v2(name, value):
+    """Format-2 departments: a row's `codeAlias` lists the other codes only, never `code` itself."""
+    return [Issue("departments.code_alias", name, pointer(("departments", i, "recommended", j, "codeAlias")),
+                  "codeAlias must not repeat code")
+            for i, department in enumerate(value["departments"])
+            for j, course in enumerate(department["recommended"]) if course["code"] in course.get("codeAlias", [])]
+
+
+def check_subjects(name, value):
+    """The subject registry: each id once, each code in one subject, and a merged id pointing at a
+    subject that is still live."""
+    issues, ids, owners = [], set(), {}
+    live = {subject["id"] for subject in value["subjects"] if "codes" in subject}
+    for i, subject in enumerate(value["subjects"]):
+        if subject["id"] in ids:
+            issues.append(Issue("subjects.duplicate", name, pointer(("subjects", i, "id")),
+                                "Subject id is listed twice"))
+        ids.add(subject["id"])
+        if "mergedInto" in subject and subject["mergedInto"] not in live:
+            issues.append(Issue("subjects.merged", name, pointer(("subjects", i, "mergedInto")),
+                                "A merged subject must point at a live subject"))
+        for j, code in enumerate(subject.get("codes", [])):
+            if code in owners:
+                issues.append(Issue("subjects.code", name, pointer(("subjects", i, "codes", j)),
+                                    f"Code is already listed by subject {owners[code]}"))
+            owners.setdefault(code, subject["id"])
+    return issues
+
+
 def check_course_years(paths):
     """Across a year's catalog files: each offering once, and every unit an offering names is listed."""
     issues, years = [], {}
@@ -232,6 +261,10 @@ class DatasetContracts:
             issues.extend(check_calendar(name, value))
         elif dataset == "courses":
             issues.extend(check_courses_file(name, value))
+        elif dataset == "subjects":
+            issues.extend(check_subjects(name, value))
+        elif dataset == "departments-v2":
+            issues.extend(check_departments_v2(name, value))
         elif dataset == "campus-map" and not issues:
             messages = []
             check_content(value, messages)

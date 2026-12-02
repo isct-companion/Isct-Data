@@ -66,7 +66,7 @@ index では `academicYears.{year}.courses` に、その年度の全ファイル
 | フィールド | 例 | 出典・意味 |
 | --- | --- | --- |
 | `id` | `"202600215"` | シラバスの講義 ID。先頭 4 桁が年度。教務Web・LMS も同じ ID で同じ開講を指します |
-| `code` | `"LAS.P106"` | 科目コード。教務Webの `-01` のようなクラス番号は含みません |
+| `code` | `"LAS.P106"` | 科目コード。教務Webの `-01` のようなクラス番号は含みません。シラバスが `ENT.A635(LAC.A635)` と 2 つ載せる開講は掲載どおりで、どの科目に属するかは [科目 ID](subjects.md) で引きます |
 | `title` | `{"ja": "物理学演習第二 English Class", "en": "…"}` | 一覧の講義名（クラス名込み）、日英 |
 | `class` | `"English Class"` | 科目ページのクラス。`-` のときは省略 |
 | `instructors` | `[{"ja": "…", "en": "…"}]` | 一覧の担当教員、掲載順。英語一覧の人数が違うときは `en` を付けません |
@@ -117,6 +117,7 @@ index では `academicYears.{year}.courses` に、その年度の全ファイル
 リポジトリにはコミットしません。各回の流れは次のとおりです。
 
 1. 最新の main に合わせ、`syllabus_courses.py --state` で読み、ファイルと index を書きます。
+   続けて `subjects.py` が [科目 ID の表](subjects.md) を公開中のデータから更新します。
 2. index を更新し、必須チェック `Validate all datasets` と同じ全量検証を通します。
 3. 変更があれば `syllabus_courses.py --publish` が GitHub App で main に直接公開します。
    公開前に main が進んだ場合は、次回最新の main から読み直します。
