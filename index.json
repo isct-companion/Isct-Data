@@ -80,8 +80,8 @@
         },
         {
           "source": "courses/2026/graduate-2.json",
-          "hash": "fa75e011a9d02af582ee39be804f7af24baafe81339d452f9c123092940f5a10",
-          "ts": "2026-11-27T18:28:34Z"
+          "hash": "bd599e6825531ca2e8c7c0014a96869ee0b0d46515116208e0dd8bb3b88a51e7",
+          "ts": "2026-12-02T08:00:23Z"
         },
         {
           "source": "courses/2026/graduate-3.json",
@@ -105,8 +105,8 @@
         },
         {
           "source": "courses/2026/graduate-7.json",
-          "hash": "f06a8fcca7986818b48b5126b6207a6d9201e3d46e78c048994407a84365ad91",
-          "ts": "2026-11-29T18:27:45Z"
+          "hash": "77be913fd4fa4d63d93ddb9815f05f7bd98c9090d131c8f37e7551cb5a7a0d62",
+          "ts": "2026-12-02T08:00:23Z"
         },
         {
           "source": "courses/2026/legacy.json",
@@ -120,8 +120,8 @@
         },
         {
           "source": "courses/2026/undergraduate-1.json",
-          "hash": "148a461bce76d9e373faa4288fadd38f48f4b0ff0b6b55ce8e2ac656bfe7646d",
-          "ts": "2026-11-23T00:59:35Z"
+          "hash": "b704e5a75d536793350816862a00cb9fc128e52baac757971e5ebd3f2ae963fe",
+          "ts": "2026-12-02T08:00:23Z"
         },
         {
           "source": "courses/2026/undergraduate-11.json",
@@ -155,8 +155,8 @@
         },
         {
           "source": "courses/2026/undergraduate-7.json",
-          "hash": "a9f39ee2b76986e6f0026daf0305fc7a081ebbfca81b1a7929d9c580e8ef6963",
-          "ts": "2026-11-30T18:32:39Z"
+          "hash": "f0c93253d7671fadcab3bd43ad30b6bee290e937431ca68f9f3cd5037177c72a",
+          "ts": "2026-12-02T08:00:23Z"
         }
       ]
     },
@@ -204,6 +204,13 @@
       "source": "campus-map/v3/campus-map.json.gz",
       "hash": "ba844cabd34250c3ba395aa5dbad0c3220c8527ae669593256d9d34715e9d6e7",
       "ts": "2026-12-01T14:16:30Z"
+    }
+  },
+  "subjects": {
+    "1": {
+      "source": "subjects/v1/subjects.json",
+      "hash": "cdc686305bc4cbfc5f9ac6a2461f17893455a3ef9b5de9a2734b666dd8fd9d72",
+      "ts": "2026-12-02T08:00:23Z"
     }
   }
 }
