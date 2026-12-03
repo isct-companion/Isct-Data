@@ -177,15 +177,25 @@
     "2025": {
       "departments": {
         "source": "departments/2025.json",
-        "hash": "47ea6b6678cad28d93e779ba2d7ace9409703d2ec7c03695cb100407c7a98405",
-        "ts": "2026-10-03T06:35:58Z"
+        "hash": "760a98eb97ea3643c6c4ab51eff7f93cc72670e3f1c4537561443c36c0f301de",
+        "ts": "2026-12-03T03:48:08Z"
+      },
+      "departmentsV2": {
+        "source": "departments-v2/2025.json",
+        "hash": "28118fc163ba4659e1ab3737650b50a80994174b96aae9cc00cd1db835d8bafb",
+        "ts": "2026-12-03T03:48:08Z"
       }
     },
     "2026": {
       "departments": {
         "source": "departments/2026.json",
-        "hash": "8d2f61f6da387deb7450be676ff48f6cf3ced782927761be9dc9ba9d5fba0277",
-        "ts": "2026-11-16T06:18:06Z"
+        "hash": "dbb8407d4862f46220e95c40a56ac5110a4e6cdba18942ed94124a2c29d90128",
+        "ts": "2026-12-03T03:48:08Z"
+      },
+      "departmentsV2": {
+        "source": "departments-v2/2026.json",
+        "hash": "89b2bed7c4dab28a6cb12b910fcd485b1fee4df66bd924a41116880676af1e03",
+        "ts": "2026-12-03T03:48:08Z"
       }
     }
   },
