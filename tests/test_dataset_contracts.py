@@ -100,6 +100,7 @@ class RepositoryContractTests(unittest.TestCase):
             del index["academicYears"]["2026"]["classSchedules"]
             del index["admissionYears"]["2025"]
             (data_root / "departments/2025.json").unlink()
+            (data_root / "departments-v2/2025.json").unlink(missing_ok=True)  # once format 2 is published
             index["academicYears"].get("2027", {}).pop("academicCalendar", None)
             (data_root / "academic-calendar/2027.json").unlink(missing_ok=True)
             (data_root / "index.json").write_text(json.dumps(index), encoding="utf-8")
