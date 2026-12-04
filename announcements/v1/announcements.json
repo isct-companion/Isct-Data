@@ -3,7 +3,7 @@
   "announcements": [
     {
       "id": "a-20261204-66d6c8",
-      "level": "info",
+      "level": "important",
       "startsAt": "2026-12-04T22:22:00+09:00",
       "expiresAt": "2026-12-06T23:59:00+09:00",
       "title": {
