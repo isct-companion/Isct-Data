@@ -90794,6 +90794,100 @@
       "language": "ja",
       "syllabusUpdated": "2026-11-30",
       "class": "2"
+    },
+    {
+      "id": "202654083",
+      "code": "ENT.G113",
+      "title": {
+        "ja": "グローバル海外研修ベーシック 2 D",
+        "en": "Oversea Practice Basic 2 D"
+      },
+      "instructors": [
+        {
+          "ja": "太田 絵里",
+          "en": "Eri Ota"
+        },
+        {
+          "ja": "村上 理映",
+          "en": "Rie Murakami"
+        },
+        {
+          "ja": "GONZALES HAZEL BANTOLINO",
+          "en": "Hazel Bantolino Gonzales"
+        }
+      ],
+      "unit": {
+        "ja": "アントレプレナーシップ科目",
+        "en": "Entrepreneurship courses"
+      },
+      "units": [
+        "0-907-0-110610-0"
+      ],
+      "quarters": [
+        4
+      ],
+      "schedule": [],
+      "credits": {
+        "lecture": 0,
+        "exercise": 0,
+        "lab": 2
+      },
+      "format": {
+        "kinds": [
+          "experiment"
+        ],
+        "delivery": null
+      },
+      "language": "ja",
+      "syllabusUpdated": null,
+      "class": "D"
+    },
+    {
+      "id": "202654084",
+      "code": "ENT.G313(LAW.X399)",
+      "title": {
+        "ja": "グローバル海外研修 2 D",
+        "en": "Oversea Practice 2 D"
+      },
+      "instructors": [
+        {
+          "ja": "太田 絵里",
+          "en": "Eri Ota"
+        },
+        {
+          "ja": "村上 理映",
+          "en": "Rie Murakami"
+        },
+        {
+          "ja": "GONZALES HAZEL BANTOLINO",
+          "en": "Hazel Bantolino Gonzales"
+        }
+      ],
+      "unit": {
+        "ja": "アントレプレナーシップ科目",
+        "en": "Entrepreneurship courses"
+      },
+      "units": [
+        "0-907-0-110610-0"
+      ],
+      "quarters": [
+        4
+      ],
+      "schedule": [],
+      "credits": {
+        "lecture": 0,
+        "exercise": 0,
+        "lab": 2
+      },
+      "format": {
+        "kinds": [
+          "experiment"
+        ],
+        "delivery": null
+      },
+      "language": "ja",
+      "syllabusUpdated": null,
+      "class": "D"
     }
   ]
 }
