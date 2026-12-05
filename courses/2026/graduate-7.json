@@ -7636,8 +7636,8 @@
       "id": "202608050",
       "code": "LAH.S415",
       "title": {
-        "ja": "文系エッセンス１５：科学技術社会論・科学技術政策",
-        "en": "Essence of Humanities and Social Sciences15:Science and Technology for Society"
+        "ja": "文系エッセンス１５：科学技術社会論・科学技術政策 １",
+        "en": "Essence of Humanities and Social Sciences15:Science and Technology for Society １"
       },
       "instructors": [
         {
@@ -23889,6 +23889,49 @@
       "language": "ja",
       "syllabusUpdated": null,
       "class": "4QC"
+    },
+    {
+      "id": "202654082",
+      "code": "LAH.S415",
+      "title": {
+        "ja": "文系エッセンス１５：科学技術社会論・科学技術政策 2",
+        "en": "Essence of Humanities and Social Sciences15:Science and Technology for Society 2"
+      },
+      "instructors": [
+        {
+          "ja": "調 麻佐志",
+          "en": "Masashi Shirabe"
+        }
+      ],
+      "unit": {
+        "ja": "文系教養科目",
+        "en": "Humanities and social science courses"
+      },
+      "units": [
+        "1-907-0-110100-0"
+      ],
+      "quarters": [
+        4
+      ],
+      "schedule": [
+        {
+          "kind": "intensive"
+        }
+      ],
+      "credits": {
+        "lecture": 1,
+        "exercise": 0,
+        "lab": 0
+      },
+      "format": {
+        "kinds": [
+          "lecture"
+        ],
+        "delivery": "in-person"
+      },
+      "language": "ja",
+      "syllabusUpdated": null,
+      "class": "2"
     }
   ]
 }
