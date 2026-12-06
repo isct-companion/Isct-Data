@@ -1,22 +1,4 @@
 {
   "formatVersion": 1,
-  "announcements": [
-    {
-      "id": "a-20261204-66d6c8",
-      "level": "important",
-      "startsAt": "2026-12-04T22:22:00+09:00",
-      "expiresAt": "2026-12-06T23:59:00+09:00",
-      "title": {
-        "en": "Some 3Q assignments are still due in 4Q",
-        "ja": "4Qに持ち越された3Qの課題をご確認ください",
-        "zh": "部分 3Q 作业延续到 4Q，请留意提交期限"
-      },
-      "body": {
-        "en": "Some assignments carry over from 3Q into 4Q. On desktop, they appear only in the 3Q list. The mobile app currently shows only the current quarter.\n\nPlease check the 3Q list on desktop or your course page in the LMS so you don’t miss a deadline. We plan to release version 1.4.2 this weekend. You’ll be able to browse past quarters on mobile, and assignments that carry over into 4Q will also appear in the 4Q list.",
-        "ja": "3Qから4Qにまたがる課題の一部は、現在、デスクトップ版では3Qの一覧にのみ表示されます。モバイル版で確認できるのは、現在のクォーターの課題のみです。\n\n提出期限を見落とさないよう、デスクトップ版で3Qに切り替えるか、LMSのコースページで課題をご確認ください。今週末に公開予定のバージョン1.4.2では、モバイル版でも過去のクォーターの課題を確認できるようになり、3Qから4Qにまたがる課題は4Qの一覧にも表示されます。",
-        "zh": "有些作业从 3Q 延续到了 4Q。目前，桌面端只在 3Q 列表里显示这些作业，移动端则只能查看当前学季的作业。\n\n为了避免漏交，请在桌面端切回 3Q，或到 LMS 的课程页面核对作业和截止时间。我们计划在本周末发布 1.4.2 版。更新后，移动端也能查看以往学季的作业，横跨 3Q 和 4Q 的作业也会出现在 4Q 列表里。"
-      },
-      "maxAppVersion": "1.4.1"
-    }
-  ]
+  "announcements": []
 }
