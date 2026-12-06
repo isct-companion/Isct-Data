@@ -1,4 +1,30 @@
 {
   "formatVersion": 1,
-  "announcements": []
+  "announcements": [
+    {
+      "id": "a-20261206-6a1c99",
+      "level": "info",
+      "startsAt": "2026-12-06T11:40:00+09:00",
+      "expiresAt": "2026-12-07T17:00:00+09:00",
+      "title": {
+        "en": "Version 1.4.2 is available",
+        "ja": "バージョン1.4.2を公開しました",
+        "zh": "1.4.2 版已发布"
+      },
+      "body": {
+        "en": "Version 1.4.2 fixes how assignments that carry over from 3Q into 4Q are shown. The mobile app can also browse past quarters in the assignment list. Please update to the latest version.",
+        "ja": "バージョン1.4.2では、3Qから4Qにまたがる課題が正しく表示されるようになりました。モバイル版でも、課題一覧で過去のクォーターを確認できます。最新版へのアップデートをお願いします。",
+        "zh": "1.4.2 版修复了跨 3Q 和 4Q 作业的显示问题，移动端也可以在作业列表里查看以往学季的作业。请更新到最新版本。"
+      },
+      "maxAppVersion": "1.4.1",
+      "link": {
+        "url": "https://isctcomp.app/#download",
+        "label": {
+          "en": "Download",
+          "ja": "ダウンロード",
+          "zh": "下载"
+        }
+      }
+    }
+  ]
 }
