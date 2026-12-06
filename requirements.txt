@@ -5,3 +5,4 @@ waitress>=3.0,<4
 flask-wtf>=1.2,<2
 pyjwt[crypto]>=2.10,<3
 boto3>=1.35,<2
+shapely>=2.1,<3  # Isct-Map-Sources' export step, run by the map pull

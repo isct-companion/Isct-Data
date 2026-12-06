@@ -15,8 +15,10 @@ the maintained correction layer and the tools. That material stays private becau
 provenance and licence are not confirmed. The owner allowed publication of this export on 2026-11-10; only the
 finished export is public.
 
-A change arrives here as a pull request that replaces the file and refreshes its index entry. No automated
-workflow writes it, and the automated publication paths cannot reach `campus-map/`.
+A change arrives through the maintainers' data service, which is the only writer of this repository: it reads
+that repository's `main`, runs its own export step, checks the file as below and compares it by id with the
+published one. A maintainer reviews the comparison and publishes it; the commit names the source commit it came
+from, replaces the file and refreshes its index entry. No schedule writes it.
 
 ## Index entry
 
