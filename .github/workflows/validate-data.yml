@@ -65,6 +65,9 @@ jobs:
           git archive "$GITHUB_SHA" -- "${paths[@]}" | tar -x -C "$RUNNER_TEMP/isct-data-pages"
           test -s "$RUNNER_TEMP/isct-data-pages/index.json"
           test -s "$RUNNER_TEMP/isct-data-pages/index.sha256"
+          # data.isctcomp.app serves files for the apps; a person opening the
+          # bare host lands on the homepage's readable data page instead.
+          printf '/ https://isctcomp.app/data/ 302\n' > "$RUNNER_TEMP/isct-data-pages/_redirects"
       - name: Deploy the current main revision
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}

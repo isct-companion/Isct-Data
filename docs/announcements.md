@@ -6,7 +6,9 @@
 
 ## アプリが読むタイミング
 
-アプリはこのファイルを `index.json` を経由せず、raw.githubusercontent.com の `main` から `If-None-Match` 付きで直接取得します。
+アプリはこのファイルを `index.json` を経由せず、`If-None-Match` 付きで直接取得します。1.4.2 以前のビルドは raw.githubusercontent.com の `main` から、
+それより新しいビルドは `https://announce.isctcomp.app/v1/announcements.json` から読みます。後者は運用サービスが main と同じファイルを
+Cloudflare Workers KV に書いたもので、PR で main に入った変更も 10 分ほどで反映されます。
 
 - アプリが前面にある間（どの画面でも）、前回の確認から 55 分以上たっていれば確認し、開いたままなら 55 分ごとに確認します。
 - 手動の更新（「今日」の引き下げ、デスクトップのサイドバーの更新、データ更新の「今すぐ確認」）では間隔に関係なく確認します。
