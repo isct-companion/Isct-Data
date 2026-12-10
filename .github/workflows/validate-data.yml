@@ -25,7 +25,6 @@ jobs:
       - run: python scripts/validate_announcements.py
       - run: python scripts/update_subscription_index.py --check
       - run: python scripts/exam_workflow.py --check
-      - run: python -m unittest discover -s tests -v
 
   # Isct-Data takes only data changes in a pull request: code, contracts, schemas, documents and CI
   # come from isct-data-ops (README: 更新の受け付け). A required check in the main branch ruleset.

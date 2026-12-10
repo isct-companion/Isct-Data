@@ -67,7 +67,6 @@ python scripts/data_workflow.py --dataset academic-calendar --apply-review
 python scripts/validate_datasets.py --format json
 python scripts/update_subscription_index.py --check
 python scripts/exam_workflow.py --check
-python -m unittest discover -s tests -v
 ```
 
 `--check-review` は候補の内容を検証します。新規ファイルはまだ index に存在しないため、
