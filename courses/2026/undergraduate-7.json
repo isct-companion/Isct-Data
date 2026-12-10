@@ -27442,7 +27442,7 @@
             5,
             6
           ],
-          "room": "M-143B"
+          "room": "M-103"
         },
         {
           "kind": "weekly",
@@ -27451,7 +27451,7 @@
             5,
             6
           ],
-          "room": "M-143B"
+          "room": "M-103"
         }
       ],
       "credits": {
@@ -35995,7 +35995,7 @@
             1,
             2
           ],
-          "room": "W9-201"
+          "room": "W9-323"
         }
       ],
       "credits": {
@@ -46103,7 +46103,7 @@
             1,
             2
           ],
-          "room": "W5-104"
+          "room": "W5-107"
         }
       ],
       "credits": {
@@ -58793,7 +58793,7 @@
             5,
             6
           ],
-          "room": "M-B101"
+          "room": "M-110"
         }
       ],
       "credits": {
@@ -58891,7 +58891,7 @@
             5,
             6
           ],
-          "room": "M-B101"
+          "room": "M-110"
         }
       ],
       "credits": {
@@ -60855,7 +60855,7 @@
             1,
             2
           ],
-          "room": "S2-202"
+          "room": "WL2-301"
         }
       ],
       "credits": {
@@ -61149,7 +61149,7 @@
             3,
             4
           ],
-          "room": "S2-202"
+          "room": "WL2-301"
         }
       ],
       "credits": {
@@ -63501,7 +63501,7 @@
             1,
             2
           ],
-          "room": "W3-305"
+          "room": "W3-201"
         }
       ],
       "credits": {
@@ -63746,7 +63746,7 @@
             3,
             4
           ],
-          "room": "W3-305"
+          "room": "W3-201"
         }
       ],
       "credits": {
@@ -73303,7 +73303,7 @@
             3,
             4
           ],
-          "room": "M-143A"
+          "room": "WL2-201"
         }
       ],
       "credits": {
@@ -88993,7 +88993,7 @@
       "code": "LAH.S119",
       "title": {
         "ja": "国際政治学A 1",
-        "en": "International Politic A 1"
+        "en": "International Politics A 1"
       },
       "instructors": [
         {
@@ -89042,7 +89042,7 @@
       "code": "LAH.S218",
       "title": {
         "ja": "国際政治学B",
-        "en": "International Politic B"
+        "en": "International Politics B"
       },
       "instructors": [
         {
@@ -89099,7 +89099,7 @@
       "code": "LAH.S315",
       "title": {
         "ja": "国際政治学C",
-        "en": "International Politic C"
+        "en": "International Politics C"
       },
       "instructors": [
         {
@@ -90757,7 +90757,7 @@
       "code": "LAH.S119",
       "title": {
         "ja": "国際政治学A 2",
-        "en": "International Politic A 2"
+        "en": "International Politics A 2"
       },
       "instructors": [
         {
