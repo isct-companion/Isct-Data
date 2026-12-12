@@ -6311,7 +6311,7 @@
             3,
             4
           ],
-          "room": "S2-204"
+          "room": "S4-202"
         },
         {
           "kind": "weekly",
@@ -6320,7 +6320,7 @@
             3,
             4
           ],
-          "room": "S2-204"
+          "room": "S4-202"
         }
       ],
       "credits": {
@@ -23167,7 +23167,7 @@
       "code": "SCE.C203",
       "title": {
         "ja": "線形システム制御論",
-        "en": "Linear System Theory"
+        "en": "Linear Systems Theory"
       },
       "instructors": [
         {
