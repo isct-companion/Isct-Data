@@ -93,6 +93,15 @@
       "index": {"group": "subjects", "field": null, "multiple": false},
       "requiredFiles": []
     },
+    "rooms": {
+      "glob": "rooms/**/*",
+      "pathPattern": "rooms/v([1-9][0-9]*)/rooms\\.json",
+      "schema": "schema/rooms-v{key}.schema.json",
+      "versionField": "formatVersion",
+      "pathValueField": "formatVersion",
+      "index": {"group": "rooms", "field": null, "multiple": false},
+      "requiredFiles": []
+    },
     "courses": {
       "glob": "courses/**/*.json",
       "pathPattern": "courses/([0-9]{4})/[a-z0-9]+(?:-[a-z0-9]+)*\\.json",

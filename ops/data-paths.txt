@@ -14,5 +14,6 @@ important-dates/
 index.json
 index.sha256
 review/
+rooms/
 source-manifest/
 subjects/

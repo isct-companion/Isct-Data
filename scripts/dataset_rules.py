@@ -19,9 +19,11 @@ DATASETS = {
 }
 # Datasets indexed by format version instead of by year: index group -> the source of one version. A later format is a
 # new key and directory, and the old one stays, frozen. None is in DATASETS, so no review publication reaches them: the
-# campus map is published by pull request from its private source repository, and the subject registry by the course
-# catalog job (`syllabus_courses.publication`), which derives it from published data without a model.
+# campus map and the room table are published together from an export of their private source repository
+# (`runner.campus_map`), and the subject registry by the course catalog job (`syllabus_courses.publication`), which
+# derives it from published data without a model.
 VERSIONED_INDEX = {'campusMap': 'campus-map/v{version}/campus-map.json.gz',
+                   'rooms': 'rooms/v{version}/rooms.json',
                    'subjects': 'subjects/v{version}/subjects.json'}
 
 

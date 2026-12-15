@@ -9,6 +9,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import SchemaError
 
 from dataset_rules import DATASETS, VERSIONED_INDEX
+import room_table
 from update_subscription_index import reject_constant
 from validate_campus_map import check_content, read_export
 
@@ -110,9 +111,86 @@ def check_courses_file(name, value):
             issues.append(Issue("courses.unit", name, pointer(("offerings", i, "units", 0)),
                                 "An offering belongs to the file of the first unit listing it"))
         for j, slot in enumerate(offering["schedule"]):
-            if slot["kind"] == "weekly" and slot["periods"][0] > slot["periods"][1]:
+            if "periods" in slot and slot["periods"][0] > slot["periods"][1]:
                 issues.append(Issue("courses.periods", name, pointer(("offerings", i, "schedule", j, "periods")),
                                     "Periods must run forwards"))
+    return issues
+
+
+def check_departments(name, value):
+    """Departments of either format: each department and its unit code once, and each course once per group in
+    a department's table."""
+    issues, ids, units = [], set(), set()
+    for i, department in enumerate(value["departments"]):
+        for field, seen in (("id", ids), ("unitCode", units)):
+            if department[field] in seen:
+                issues.append(Issue("departments.duplicate", name, pointer(("departments", i, field)),
+                                    f"{field} {department[field]} is listed twice"))
+            seen.add(department[field])
+        courses = set()
+        for j, course in enumerate(department["recommended"]):
+            row = course["code"], course.get("group", "")
+            if row in courses:
+                issues.append(Issue("departments.duplicate_course", name,
+                                    pointer(("departments", i, "recommended", j, "code")),
+                                    f"Course {' '.join(filter(None, row))} is listed twice"))
+            courses.add(row)
+    return issues
+
+
+def check_entries(name, value):
+    """What a file of `entries` citing `source` must satisfy: each id once, and only sources the file lists."""
+    issues = []
+    for group in ("source", "entries"):
+        seen = set()
+        for i, item in enumerate(value[group]):
+            if item["id"] in seen:
+                issues.append(Issue("entries.duplicate", name, pointer((group, i, "id")),
+                                    f"Id {item['id']} is listed twice"))
+            seen.add(item["id"])
+    sources = {source["id"] for source in value["source"]}
+    for i, entry in enumerate(value["entries"]):
+        for j, source in enumerate(entry["sourceIds"]):
+            if source not in sources:
+                issues.append(Issue("entries.source", name, pointer(("entries", i, "sourceIds", j)),
+                                    f"Source {source} is not listed in this file"))
+    return issues
+
+
+def outside_year(value, date):
+    year = value["academicYear"]
+    return not f"{year}-04-01" <= date < f"{year + 1}-04-01"
+
+
+def check_class_schedules(name, value):
+    """Every session falls in the academic year, and a schedule lists its dates forwards, each once: the App
+    takes the first session of a date, and the first one still to come as the next."""
+    issues = check_entries(name, value)
+    for i, entry in enumerate(value["entries"]):
+        previous = ""
+        for j, session in enumerate(entry["sessions"]):
+            date, path = session["date"], pointer(("entries", i, "sessions", j, "date"))
+            if outside_year(value, date):
+                issues.append(Issue("class_schedules.session_outside_year", name, path,
+                                    f"Date {date} must be within academic year {value['academicYear']}"))
+            if date <= previous:
+                issues.append(Issue("class_schedules.session_order", name, path,
+                                    f"Date {date} must be after the previous session, {previous}"))
+            previous = date
+    return issues
+
+
+def check_important_dates(name, value):
+    """Every entry runs forwards within the academic year."""
+    issues = check_entries(name, value)
+    for i, entry in enumerate(value["entries"]):
+        for field in ("startDate", "endDate"):
+            if outside_year(value, entry[field]):
+                issues.append(Issue("important_dates.outside_year", name, pointer(("entries", i, field)),
+                                    f"Date {entry[field]} must be within academic year {value['academicYear']}"))
+        if entry["endDate"] < entry["startDate"]:
+            issues.append(Issue("important_dates.range_reversed", name, pointer(("entries", i, "endDate")),
+                                "End precedes start"))
     return issues
 
 
@@ -263,7 +341,17 @@ class DatasetContracts:
             issues.extend(check_courses_file(name, value))
         elif dataset == "subjects":
             issues.extend(check_subjects(name, value))
+        elif dataset == "rooms":
+            issues.extend(Issue("rooms.content", name, pointer(location), message)
+                          for location, message in room_table.check(value))
+        elif dataset == "class-schedules":
+            issues.extend(check_class_schedules(name, value))
+        elif dataset == "important-dates":
+            issues.extend(check_important_dates(name, value))
+        elif dataset == "departments":
+            issues.extend(check_departments(name, value))
         elif dataset == "departments-v2":
+            issues.extend(check_departments(name, value))
             issues.extend(check_departments_v2(name, value))
         elif dataset == "campus-map" and not issues:
             messages = []

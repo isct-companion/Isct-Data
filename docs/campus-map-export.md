@@ -17,7 +17,7 @@ finished export is public.
 
 A change arrives through the maintainers' data service, which is the only writer of this repository: it reads
 that repository's `main`, runs its own export step, checks the file as below and compares it by id with the
-published one. A maintainer reviews the comparison and publishes it; the commit names the source commit it came
+published one. The same export makes the [room table](rooms.md), and a change to both is one commit. A maintainer reviews the comparison and publishes it; the commit names the source commit it came
 from, replaces the file and refreshes its index entry. No schedule writes it.
 
 ## Index entry
@@ -124,7 +124,8 @@ decompressed JSON stays under 16 MB (16,000,000 bytes).
   ones. `widthM` is the stroke width in metres (`0` is a hairline). `lines` is MultiLineString coordinates.
 - `rooms`: every current room whose building is in `buildings`. `unitIds` may be empty: the room is known to be
   in that building but has no drawn shape yet. For these rooms, a known mapped floor is given by `levelId`, otherwise null. For rooms with units, use the levels of those units and leave `levelId` null.
-- `aliases`: normalised spelling to room ids, sorted by key. A spelling that fits several rooms lists them all
+- `aliases`: the spellings as the app releases before the [room table](rooms.md) read them; later ones look rooms up
+  in the table. Normalised spelling to room ids, sorted by key. A spelling that fits several rooms lists them all
   (`M112` is M-112 and the old name of MI1-105); the app must not pick one. Every room's own `code` is a key.
   Old room names stay aliases.
 - **Alias normalisation**, applied to the keys here and by the app to a room string before lookup: Unicode NFKC,
