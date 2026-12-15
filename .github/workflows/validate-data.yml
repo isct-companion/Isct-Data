@@ -59,7 +59,11 @@ jobs:
       - name: Stage only the tracked public data
         run: |
           set -euo pipefail
-          mapfile -t paths < <(sed -e '/^#/d' -e '/^$/d' ops/data-paths.txt)
+          # A new dataset's path is listed before its first file is published, and git archive
+          # refuses a path the tree does not have.
+          mapfile -t paths < <(sed -e '/^#/d' -e '/^$/d' ops/data-paths.txt | while read -r path; do
+            if [[ -e "$path" ]]; then printf '%s\n' "$path"; fi
+          done)
           mkdir "$RUNNER_TEMP/isct-data-pages"
           git archive "$GITHUB_SHA" -- "${paths[@]}" | tar -x -C "$RUNNER_TEMP/isct-data-pages"
           test -s "$RUNNER_TEMP/isct-data-pages/index.json"
