@@ -105,8 +105,8 @@
         },
         {
           "source": "courses/2026/graduate-7.json",
-          "hash": "590f236d6b0f830a8cddf85fcba53c29e890509ff5e7b73151644abcc27d6677",
-          "ts": "2026-12-13T18:33:53Z"
+          "hash": "f80cdd11b15c9b01106f585e1de2e6467ccd3791fe5d81e19a1e691485b3a2bb",
+          "ts": "2026-12-16T18:46:14Z"
         },
         {
           "source": "courses/2026/legacy.json",
@@ -130,8 +130,8 @@
         },
         {
           "source": "courses/2026/undergraduate-2.json",
-          "hash": "e0bcc229ee3966a3c4c76a2be48c300a06b8231f71efc6e0fd226fc14eac7e80",
-          "ts": "2026-12-12T03:36:47Z"
+          "hash": "433cd171d2b718490c2b872e5e1bab9354c5648d95b9a81faf15ff14aa30ef55",
+          "ts": "2026-12-16T18:46:14Z"
         },
         {
           "source": "courses/2026/undergraduate-3.json",
@@ -155,8 +155,8 @@
         },
         {
           "source": "courses/2026/undergraduate-7.json",
-          "hash": "bb9fe5ec2e7582cdac171f19af7c26bb90cf60be001305b4a3c5bb179249dc2f",
-          "ts": "2026-12-13T18:33:53Z"
+          "hash": "ea7a7b934a47cfcf65b8b2f654d5dccab686f4b08bea2444484d26c867c6daae",
+          "ts": "2026-12-16T18:46:14Z"
         }
       ]
     },
