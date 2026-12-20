@@ -3,7 +3,6 @@
 import argparse
 import hashlib
 import json
-import os
 import re
 import sys
 from datetime import datetime, timezone
@@ -128,9 +127,6 @@ def main():
             "changed": changed, "documents": downloads,
             "sourcePolicy": "public_only; existing manual records are retained",
         }, indent=2) + "\n")
-        if os.environ.get("GITHUB_OUTPUT"):
-            with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-                output.write(f"changed={str(changed).lower()}\n")
         print(json.dumps({"changed": changed, "sources": len(documents)}))
     except (OSError, ValueError) as error:
         print(f"exam source polling failed: {error}", file=sys.stderr)
