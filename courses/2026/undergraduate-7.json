@@ -90826,7 +90826,11 @@
       "quarters": [
         4
       ],
-      "schedule": [],
+      "schedule": [
+        {
+          "kind": "intensive"
+        }
+      ],
       "credits": {
         "lecture": 0,
         "exercise": 0,
@@ -90836,7 +90840,7 @@
         "kinds": [
           "experiment"
         ],
-        "delivery": null
+        "delivery": "in-person"
       },
       "language": "ja",
       "syllabusUpdated": null,
@@ -90873,7 +90877,11 @@
       "quarters": [
         4
       ],
-      "schedule": [],
+      "schedule": [
+        {
+          "kind": "intensive"
+        }
+      ],
       "credits": {
         "lecture": 0,
         "exercise": 0,
@@ -90883,7 +90891,7 @@
         "kinds": [
           "experiment"
         ],
-        "delivery": null
+        "delivery": "in-person"
       },
       "language": "ja",
       "syllabusUpdated": null,
