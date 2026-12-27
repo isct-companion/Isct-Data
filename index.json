@@ -158,6 +158,28 @@
           "hash": "8abe7bf4b7ea31c01a741dd1a49c28759018a25b3066352126fcb0dc5828df99",
           "ts": "2026-12-21T19:26:19Z"
         }
+      ],
+      "syllabus": [
+        {
+          "source": "syllabus/2026/files.json",
+          "hash": "0fbc195c915d964839562bd615678947c1478dde9197a4656f1246a11e461ec1",
+          "ts": "2026-12-27T04:29:02Z"
+        },
+        {
+          "source": "syllabus/2026/lessons-en.json",
+          "hash": "37c5c77b030aaa468798cf2dcbc182db995f4c83deebc7a70da9c838ca04a659",
+          "ts": "2026-12-27T04:29:02Z"
+        },
+        {
+          "source": "syllabus/2026/lessons-ja.json",
+          "hash": "3e74851f50d783b8a21045bb84aafcb0d64aa9dc3da3c9377d3cb72795e21916",
+          "ts": "2026-12-27T04:29:02Z"
+        },
+        {
+          "source": "syllabus/2026/search.json",
+          "hash": "41051f09b0c4b26c828e0cf6b093dd9076981d27df62b1dbef2be2f69f74af4f",
+          "ts": "2026-12-27T04:29:02Z"
+        }
       ]
     },
     "2027": {
