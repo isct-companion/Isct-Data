@@ -16,6 +16,7 @@ Science Tokyo（旧・東京工業大学）の公式情報を、Isct Companion �
 | [`exam/`](exam/) | 学部・大学院の期末試験 |
 | [`exam-week-classes/`](exam-week-classes/) | 試験期間中の授業・補講 |
 | [`courses/`](courses/) | 公開シラバス（理工学系）の開講科目カタログ（科目・時間割・教室・単位、形式は [courses.md](docs/courses.md)） |
+| `syllabus/` | 公開シラバス（理工学系）の評価方法・教科書・授業計画などの項目と、その検索用データ。本文は載せません（形式は [syllabus.md](docs/syllabus.md)。最初の公開まではまだありません） |
 | `subjects/` | 科目 ID と、その科目が載っているすべての科目コード（他系開講の番号、シラバスの二重コードを含む。形式は [subjects.md](docs/subjects.md)。開講科目カタログの初回更新で作られます） |
 | [`campus-map/`](campus-map/) | 大岡山・すずかけ台・田町のキャンパスマップ（アプリ用 gzip、形式は [campus-map-export.md](docs/campus-map-export.md)。元データは非公開リポジトリ） |
 | `rooms/` | 教室の ID・番号・名称と、資料に現れるすべての書き方（地図と同じ書き出しから作る。形式は [rooms.md](docs/rooms.md)。最初の公開まではまだありません） |
@@ -32,6 +33,7 @@ Science Tokyo（旧・東京工業大学）の公式情報を、Isct Companion �
 | 形式と収録範囲を確認する | [`schema/`](schema/) · [`contracts/`](contracts/) · [データ仕様](docs/data.md) · [データ契約](docs/data-contracts.md) |
 | 公開データを手元で検証する | [`scripts/validate_datasets.py`](scripts/validate_datasets.py) · [検証ワークフロー](.github/workflows/validate-data.yml) |
 | 開講科目カタログの形式を確認する | [シラバスの取得とデータ形式](docs/courses.md) |
+| 構造化シラバスの形式を確認する | [構造化シラバス](docs/syllabus.md) |
 
 ### 更新の受け付け
 
@@ -45,6 +47,7 @@ Science Tokyo（旧・東京工業大学）の公式情報を、Isct Companion �
 | `ops/data-paths.txt` にないすべて | 運用リポジトリからの反映 | 受け付けません（運用リポジトリで変更） |
 | `academic-calendar/`・`important-dates/`・`exam/`・`exam-week-classes/`・`departments/`・`departments-v2/`・`review/` | NAS のデータ更新（公式資料の取得と審査） | issue で報告 |
 | `courses/`・`subjects/` | NAS の開講科目カタログ更新（モデルなし） | issue で報告 |
+| `syllabus/` | NAS の開講科目カタログ更新に続く読み取り（評価・本・要約はモデル、照合はコード） | issue で報告 |
 | `announcements/` | 保守者が状態ページの管理画面で編集し、NAS が公開 | 受け付けません |
 | `index.json`・`index.sha256` | 各データの公開処理 | データと同じプルリクエストでのみ |
 | `campus-map/`・`rooms/` | 非公開の地図リポジトリの書き出しを保守者が比べ、NAS が公開 | issue で報告 |

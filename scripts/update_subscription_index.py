@@ -43,7 +43,10 @@ def normalize(value):
 
 
 def canonical_json_hash(path):
-    value = json.loads(path.read_text(encoding="utf-8"), parse_constant=reject_constant)
+    return canonical_hash(json.loads(path.read_text(encoding="utf-8"), parse_constant=reject_constant))
+
+
+def canonical_hash(value):
     canonical = json.dumps(
         normalize(value), ensure_ascii=False, sort_keys=True, separators=(",", ":")
     ).encode("utf-8")
@@ -116,7 +119,7 @@ def updated_index(root, index, timestamp):
         raise ValueError("academicYears and admissionYears must be objects")
 
     for entry in index["academicYears"].values():
-        allowed = {"academicCalendar", "importantDates", "exams", "examWeekClasses", "classSchedules", "courses"}
+        allowed = {"academicCalendar", "importantDates", "exams", "examWeekClasses", "classSchedules", "courses", "syllabus"}
         if not isinstance(entry, dict) or not set(entry).issubset(allowed):
             raise ValueError("invalid academic-year index entry")
         if "academicCalendar" in entry:
@@ -131,7 +134,7 @@ def updated_index(root, index, timestamp):
             entry["classSchedules"] = update_reference(
                 root, entry["classSchedules"], timestamp
             )
-        for field in ("exams", "examWeekClasses", "courses"):
+        for field in ("exams", "examWeekClasses", "courses", "syllabus"):
             if field in entry:
                 if not isinstance(entry[field], list):
                     raise ValueError(f"{field} must be an array")

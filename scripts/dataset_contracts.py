@@ -10,7 +10,7 @@ from jsonschema.exceptions import SchemaError
 
 from dataset_rules import DATASETS, VERSIONED_INDEX
 import room_table
-from update_subscription_index import reject_constant
+from update_subscription_index import canonical_hash, reject_constant
 from validate_campus_map import check_content, read_export
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -223,6 +223,35 @@ def check_subjects(name, value):
     return issues
 
 
+MAX_FILE_BYTES = 4 * 1024 * 1024  # the most an app downloads of one file
+
+
+def check_syllabus_file(name, value):
+    """A file of a year's structured syllabi: what it holds is what its name says, and its courses are of the
+    year, each once and in order."""
+    stem = Path(name).stem
+    expected = value["content"] + (f"-{value['language']}" if "language" in value else "")
+    detail = value["content"] == "courses"
+    issues = []
+    if (not detail and stem != expected) or (detail and Path(name).parent.name != "courses"):
+        issues.append(Issue("syllabus.content", name, "/content", "Content must match the file name"))
+    ids = [course["id"] for course in value.get("courses", [])]
+    if ids != sorted(set(ids)):
+        issues.append(Issue("syllabus.order", name, "/courses", "Courses must be listed once each, by id"))
+    for i, offering in enumerate(ids):
+        if not offering.startswith(stem if detail else str(value["academicYear"])):
+            issues.append(Issue("syllabus.course", name, pointer(("courses", i, "id")), "Course belongs to another file"))
+    for i, course in enumerate(value["courses"] if detail else []):
+        for lang in ("ja", "en"):
+            if f"/{course['id']}" not in course[lang]["url"]:
+                issues.append(Issue("syllabus.url", name, pointer(("courses", i, lang, "url")), "URL is of another course"))
+            shares = [item["percent"] for item in course[lang]["grading"]["items"] if "percent" in item]
+            if shares and sum(shares) != 100:
+                issues.append(Issue("syllabus.percent", name, pointer(("courses", i, lang, "grading")),
+                                    "Shares must total 100"))
+    return issues
+
+
 def check_course_years(paths):
     """Across a year's catalog files: each offering once, and every unit an offering names is listed."""
     issues, years = [], {}
@@ -339,6 +368,8 @@ class DatasetContracts:
             issues.extend(check_calendar(name, value))
         elif dataset == "courses":
             issues.extend(check_courses_file(name, value))
+        elif dataset == "syllabus":
+            issues.extend(check_syllabus_file(name, value))
         elif dataset == "subjects":
             issues.extend(check_subjects(name, value))
         elif dataset == "rooms":
@@ -359,6 +390,46 @@ class DatasetContracts:
             issues.extend(Issue("campus_map.content", name, "", message) for message in messages[:50])
             if len(messages) > 50:
                 issues.append(Issue("campus_map.content", name, "", f"{len(messages) - 50} more content errors"))
+        return issues
+
+    def check_syllabus_years(self, data_root):
+        """The courses' own files, which the index does not list: `files.json` names each with its hash, and the
+        search and lesson files hold the same courses. No file is larger than an app downloads."""
+        issues, years = [], {}
+        for path in sorted((data_root / "syllabus").rglob("*")):
+            if not path.is_file():
+                continue
+            name, parts = path.relative_to(data_root).as_posix(), path.relative_to(data_root).parts
+            if path.stat().st_size > MAX_FILE_BYTES:
+                issues.append(Issue("syllabus.size", name, "", f"File is larger than {MAX_FILE_BYTES} bytes"))
+            if not self.patterns["syllabus"].fullmatch(name) and not re.fullmatch(
+                    r"syllabus/[0-9]{4}/courses/[0-9]{8}\.json", name):
+                issues.append(Issue("dataset.path", name, "", "Path does not match syllabus contract"))
+                continue
+            try:
+                value = read_json(path)
+            except (OSError, ValueError) as error:
+                issues.append(Issue("dataset.read", name, "", str(error)))
+                continue
+            year = years.setdefault(parts[1], {"hashes": {}, "courses": [], "files": None, "listed": {}})
+            if len(parts) == 4:
+                found = (self.schema_issues(self.datasets["syllabus"]["schema"], name, value)
+                         or check_syllabus_file(name, value))
+                issues.extend(found)
+                year["hashes"][path.stem] = canonical_hash(value)
+                if not found:
+                    year["courses"] += [course["id"] for course in value["courses"]]
+            elif path.stem == "files":
+                year["files"] = value.get("files")
+            else:
+                year["listed"][name] = [course.get("id") for course in value.get("courses", [])]
+        for key, year in years.items():
+            if year["files"] != year["hashes"]:
+                issues.append(Issue("syllabus.files", f"syllabus/{key}/files.json", "/files",
+                                    "Files and hashes do not match the ones under courses/"))
+            for name, listed in year["listed"].items():
+                if listed != year["courses"]:
+                    issues.append(Issue("syllabus.courses", name, "/courses", "Courses are not those under courses/"))
         return issues
 
     def index_references(self, index, present):
@@ -454,6 +525,7 @@ class DatasetContracts:
                 issues.extend(self.validate_candidate(dataset, name, value))
         issues.extend(check_course_years({name: path for name, path in present.items()
                                           if self.patterns["courses"].fullmatch(name)}))
+        issues.extend(self.check_syllabus_years(data_root))
         for name in sorted(required - present.keys()):
             issues.append(Issue("dataset.required_file", name, "", "Required dataset file is missing"))
         try:

@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://campus-life.example/schema/syllabus.schema.json",
+  "description": "The structured syllabi of a year (docs/syllabus.md). `content` says which of the four kinds of file this is; the index lists `files`, `search` and `lessons`, and `files` names the hash of every `courses` file.",
+  "type": "object",
+  "required": ["content"],
+  "properties": {"content": {"enum": ["files", "search", "lessons", "courses"]}},
+  "allOf": [
+    {"if": {"properties": {"content": {"const": "files"}}}, "then": {"$ref": "#/$defs/files"}},
+    {"if": {"properties": {"content": {"const": "search"}}}, "then": {"$ref": "#/$defs/search"}},
+    {"if": {"properties": {"content": {"const": "lessons"}}}, "then": {"$ref": "#/$defs/lessons"}},
+    {"if": {"properties": {"content": {"const": "courses"}}}, "then": {"$ref": "#/$defs/courses"}}
+  ],
+  "$defs": {
+    "files": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "academicYear", "content", "files"],
+      "properties": {
+        "schemaVersion": {"const": 1},
+        "academicYear": {"type": "integer", "minimum": 2016},
+        "content": {"const": "files"},
+        "files": {
+          "type": "object",
+          "propertyNames": {"pattern": "^[0-9]{8}$"},
+          "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    },
+    "search": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "academicYear", "content", "courses"],
+      "properties": {
+        "schemaVersion": {"const": 1},
+        "academicYear": {"type": "integer", "minimum": 2016},
+        "content": {"const": "search"},
+        "courses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "ja", "en"],
+            "properties": {
+              "id": {"$ref": "#/$defs/id"},
+              "methods": {"type": "array", "items": {"$ref": "#/$defs/kind"}, "minItems": 1, "uniqueItems": true},
+              "isbn": {"type": "array", "items": {"$ref": "#/$defs/isbn"}, "minItems": 1, "uniqueItems": true},
+              "ja": {"$ref": "#/$defs/words"},
+              "en": {"$ref": "#/$defs/words"}
+            }
+          }
+        }
+      }
+    },
+    "lessons": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "academicYear", "content", "language", "courses"],
+      "properties": {
+        "schemaVersion": {"const": 1},
+        "academicYear": {"type": "integer", "minimum": 2016},
+        "content": {"const": "lessons"},
+        "language": {"enum": ["ja", "en"]},
+        "courses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "lessons"],
+            "properties": {"id": {"$ref": "#/$defs/id"}, "lessons": {"type": "array", "items": {"type": "string"}}}
+          }
+        }
+      }
+    },
+    "courses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "academicYear", "content", "courses"],
+      "properties": {
+        "schemaVersion": {"const": 1},
+        "academicYear": {"type": "integer", "minimum": 2016},
+        "content": {"const": "courses"},
+        "courses": {"type": "array", "items": {"$ref": "#/$defs/course"}, "minItems": 1, "maxItems": 10}
+      }
+    },
+    "id": {"type": "string", "pattern": "^[0-9]{9}$"},
+    "isbn": {"type": "string", "pattern": "^([0-9]{9}[0-9X]|[0-9]{13})$"},
+    "kind": {"enum": ["exam", "quiz", "report", "presentation", "participation", "practice", "other"]},
+    "words": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "keywords": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "books": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}
+      }
+    },
+    "course": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "syllabusUpdated", "skills", "gradingDiffers", "ja", "en"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "syllabusUpdated": {"type": "string", "format": "date"},
+        "skills": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "gradingDiffers": {"type": "boolean"},
+        "lessonsPerMeeting": {"enum": [1, 2]},
+        "ja": {"$ref": "#/$defs/page"},
+        "en": {"$ref": "#/$defs/page"}
+      }
+    },
+    "page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "title", "grading"],
+      "properties": {
+        "url": {"type": "string", "pattern": "^https://syllabus\\.s\\.isct\\.ac\\.jp/courses/-/-/-/[0-9]{9}(\\?hl=en)?$"},
+        "title": {"type": "string", "minLength": 1},
+        "summary": {"type": "string", "minLength": 1},
+        "keywords": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+        "grading": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["items"],
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["label", "kind"],
+                "properties": {
+                  "label": {"type": "string", "minLength": 1},
+                  "kind": {"$ref": "#/$defs/kind"},
+                  "percent": {"type": "number", "exclusiveMinimum": 0, "maximum": 100}
+                }
+              }
+            },
+            "passFail": {"const": true}
+          }
+        },
+        "textbooks": {"$ref": "#/$defs/books"},
+        "references": {"$ref": "#/$defs/books"},
+        "lessons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [],
+            "properties": {"topic": {"type": "string", "minLength": 1}, "work": {"type": "string", "minLength": 1}}
+          },
+          "minItems": 1
+        },
+        "related": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["code"],
+            "properties": {"code": {"type": "string", "minLength": 1}, "title": {"type": "string", "minLength": 1}}
+          },
+          "minItems": 1
+        },
+        "prerequisites": {"type": "string", "minLength": 1},
+        "more": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "aims",
+              "goals",
+              "practice",
+              "keywords",
+              "skills",
+              "flow",
+              "lessons",
+              "study",
+              "textbooks",
+              "references",
+              "grading",
+              "related",
+              "prerequisites",
+              "officeHours",
+              "other"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "refused": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true}
+      }
+    },
+    "books": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title"],
+        "properties": {
+          "title": {"type": "string", "minLength": 1},
+          "authors": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+          "edition": {"type": "string", "minLength": 1},
+          "publisher": {"type": "string", "minLength": 1},
+          "year": {"type": "integer"},
+          "isbn": {"type": "array", "items": {"$ref": "#/$defs/isbn"}, "minItems": 1}
+        }
+      },
+      "minItems": 1
+    }
+  }
+}
