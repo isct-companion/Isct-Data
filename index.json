@@ -162,23 +162,23 @@
       "syllabus": [
         {
           "source": "syllabus/2026/files.json",
-          "hash": "0fbc195c915d964839562bd615678947c1478dde9197a4656f1246a11e461ec1",
-          "ts": "2026-12-27T04:29:02Z"
+          "hash": "a971c4e2b5fc2f4e8b10a81e8c26be5d32c80f04d07975307fd93aa1226e0964",
+          "ts": "2026-12-27T07:45:16Z"
         },
         {
           "source": "syllabus/2026/lessons-en.json",
-          "hash": "37c5c77b030aaa468798cf2dcbc182db995f4c83deebc7a70da9c838ca04a659",
-          "ts": "2026-12-27T04:29:02Z"
+          "hash": "fed20c20de872f2e4765e87c39c9fb393b65170b8d051588623095a11a0911a8",
+          "ts": "2026-12-27T07:45:16Z"
         },
         {
           "source": "syllabus/2026/lessons-ja.json",
-          "hash": "3e74851f50d783b8a21045bb84aafcb0d64aa9dc3da3c9377d3cb72795e21916",
-          "ts": "2026-12-27T04:29:02Z"
+          "hash": "1171ea4d0b7c77780bc15685ecb754b593a8161760263ffecd2e8b6c48ecf211",
+          "ts": "2026-12-27T07:45:16Z"
         },
         {
           "source": "syllabus/2026/search.json",
-          "hash": "41051f09b0c4b26c828e0cf6b093dd9076981d27df62b1dbef2be2f69f74af4f",
-          "ts": "2026-12-27T04:29:02Z"
+          "hash": "6196a3fc2075f03672721dee18d3b2630aa89c790539aed67d3d6bec358368b3",
+          "ts": "2026-12-27T07:45:16Z"
         }
       ]
     },
