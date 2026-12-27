@@ -234,8 +234,8 @@
     },
     "3": {
       "source": "campus-map/v3/campus-map.json.gz",
-      "hash": "8a4a868dfbb3a3495001a0afa9efeec044101e99ccb4e0044e85ce882910f16e",
-      "ts": "2026-12-21T05:53:51Z"
+      "hash": "604ef4a3abb40f9fac296499ecd7f02a7cf5d0fde2621d117628531bd99ef9af",
+      "ts": "2026-12-27T11:15:37Z"
     }
   },
   "subjects": {
@@ -248,8 +248,8 @@
   "rooms": {
     "1": {
       "source": "rooms/v1/rooms.json",
-      "hash": "7638552b3225cd5e3721d5d1f172a9081bf5d241424aee823e9841e7b1b2f743",
-      "ts": "2026-12-21T05:53:51Z"
+      "hash": "5d681110609d5ccf51047ade151216b159f4fa759967cfe90c48134ed6ab6772",
+      "ts": "2026-12-27T11:15:37Z"
     }
   }
 }
